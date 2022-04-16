@@ -58,9 +58,22 @@ Expected the top of 'menu.jpg' to be between 1600.015625 and 1659.015625, but wa
   
       expect(all_input_ids.count(for_attribute)).to eq(1),
         "Expected label’s for attribute(#{for_attribute}) to match only 1 of the ids of an <input> tag (#{all_input_ids}), but found 0 or more than 1."
-
+    end
 ```
 
+## Replacement for `fill_in`
+- now allows case insensitivity for label text
+- more descriptive error message if label doesn't have matching input
+```rb
+    number_label = find("label", :text => /Enter a number/i)
+    for_attribute = number_label[:for]
+    begin
+      number_input = find("##{for_attribute}")
+    rescue Capybara::ElementNotFound
+      expect(false). to be(true), "Expected to find an <input> with an id attribute that matched the for attribute of a <label> (#{for_attribute}) but didn't find one."
+    end
+    number_input.set(5)
+```
 
 ## Get Parent Element
 `element.find(:xpath, "..")`
