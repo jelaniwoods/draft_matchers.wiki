@@ -95,3 +95,11 @@ expect("nav").to have_child("a")
 # el.tag_name + child_arg
 # = have_css("tag child", opts)
 ```
+
+## Find by aria label
+
+https://stackoverflow.com/questions/71769787/finding-a-button-in-capybara
+
+```rb
+find('button[aria-label="Open Cow menu"]').click
+```
